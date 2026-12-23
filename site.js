@@ -24,7 +24,7 @@ async function start(){
   const cam=new THREE.PerspectiveCamera(34,1,1,3000);
   const at=(x,y)=>{const i=Math.max(0,Math.min(nx-1,Math.round((x-d.x0)/c))),j=Math.max(0,Math.min(ny-1,Math.round((d.y1-y)/c)));return g[j*nx+i]*d.gs*EX;};
   let lo=255,hi=0;for(const v of g){if(v<lo)lo=v;if(v>hi)hi=v;}
-  const pts=[],cols=[],tp=[],tc=[],A=new THREE.Color(0x1F7391),B=new THREE.Color(0x4FCFD9),C=new THREE.Color(0xE4F6F8),k=new THREE.Color();
+  const pts=[],cols=[],tp=[],tc=[],A=new THREE.Color(0x1F6B3C),B=new THREE.Color(0x63B866),C=new THREE.Color(0xEAF4BE),k=new THREE.Color();
   let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
     const n=j*nx+i,x=d.x0+i*c,z=-(d.y1-j*c),u=(g[n]-lo)/(hi-lo),y=g[n]*d.gs*EX;
@@ -32,7 +32,7 @@ async function start(){
     const l=g[n]-g[j*nx+Math.max(0,i-1)]+(g[n]-g[Math.max(0,j-1)*nx+i]);
     k.copy(u<.5?A:B).lerp(u<.5?B:C,u<.5?u*2:(u-.5)*1.5).multiplyScalar(Math.max(.55,Math.min(1.9,1.2+l*.2)));
     pts.push(x,y,z);cols.push(k.r,k.g,k.b);
-    const t=h[n]*d.hs;if(t>2.5)for(let q=0;q<4;q++){tp.push(x+(rnd()-.5)*2.4,y+t*1.25*(.35+.65*Math.sqrt(rnd())),z+(rnd()-.5)*2.4);const b=.4+rnd()*.42;tc.push(b*.55,b*.85,b);}
+    const t=h[n]*d.hs;if(t>2.5)for(let q=0;q<4;q++){tp.push(x+(rnd()-.5)*2.4,y+t*1.25*(.35+.65*Math.sqrt(rnd())),z+(rnd()-.5)*2.4);const b=.4+rnd()*.42;tc.push(b*.5,b*.95,b*.55);}
   }
   const cloud=(p,co,size,o)=>{const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(p,3));ge.setAttribute('color',new THREE.Float32BufferAttribute(co,3));const m=new THREE.Points(ge,new THREE.PointsMaterial({size,vertexColors:true,transparent:o<1,opacity:o,sizeAttenuation:true}));scene.add(m);};
   cloud(pts,cols,1.75,1);cloud(tp,tc,1.25,.9);
@@ -43,7 +43,7 @@ async function start(){
   const ring=(p,R)=>{const m=new THREE.Mesh(new THREE.RingGeometry(R-1.1,R,64),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,fog:false}));m.rotation.x=-Math.PI/2;m.position.copy(p);m.position.y+=2;scene.add(m);};
   ring(land,14);ring(pin,9);
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,20,8),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));pole.position.copy(pin);pole.position.y+=10;scene.add(pole);
-  const flag=new THREE.Mesh(new THREE.PlaneGeometry(11,6.5),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,fog:false}));flag.position.copy(pin);flag.position.add(new THREE.Vector3(5.5,17,0));scene.add(flag);
+  const flag=new THREE.Mesh(new THREE.PlaneGeometry(11,6.5),new THREE.MeshBasicMaterial({color:0xF2C14E,side:THREE.DoubleSide,fog:false}));flag.position.copy(pin);flag.position.add(new THREE.Vector3(5.5,17,0));scene.add(flag);
   const mid=tee.clone().lerp(pin,.5);
   let W=0,H=0,t0=null;
   // The shots play once, when the hole is properly in view, and then the scene rests.
