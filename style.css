@@ -207,3 +207,9 @@ html{overflow-x:clip}
 .d2 .note{font-size:14px;color:#6B6455;margin-top:6px}
 @media (max-width:900px){.js .book{opacity:1;transform:none}}
 @media (min-aspect-ratio:2/1){.hero.home:after{background:linear-gradient(180deg,rgba(11,34,51,.72) 0,rgba(11,34,51,0) 24%,rgba(11,34,51,0) 50%,rgba(11,34,51,.62) 64%,rgba(11,34,51,.82) 100%)}}
+.frame picture{display:contents}
+
+/* Audit completion */
+@media (max-width:700px){.hero.g{min-height:620px}.tn{font-size:12px!important}}
+@media (max-width:700px) and (max-height:760px){.hero.home img{object-position:50% 35%}}
+@media (min-width:1101px){.terrain h2{font-size:clamp(26px,2.5vw,36px);white-space:nowrap}.report img{width:100%;max-width:100%}}

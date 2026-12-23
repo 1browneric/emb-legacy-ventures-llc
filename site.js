@@ -80,7 +80,9 @@ if(frame){
     try{
       window.gm_authFailure=fail;
       await new Promise((ok,no)=>{window.__gm=ok;const s=document.createElement('script');s.src='https://maps.googleapis.com/maps/api/js?key='+GKEY+'&v=beta&loading=async&callback=__gm';s.onerror=no;document.head.append(s);setTimeout(no,15000);});
+      if(gstate==='failed')return;
       const {Map3DElement,Polyline3DElement}=await google.maps.importLibrary('maps3d');
+      if(gstate==='failed')return;
       gmap=new Map3DElement({center:{lat:39.24855,lng:-94.47862,altitude:270},heading:161,tilt:52,range:640,mode:'SATELLITE',defaultUIHidden:true});
       gmap.addEventListener('gmp-error',fail);
       frame.append(gmap);gstate='ready';show('sat');
@@ -92,7 +94,7 @@ if(frame){
       }catch(e){}
     }catch(e){fail();}
   };
-  vsat.addEventListener('click',()=>{if(gstate==='idle')load();else show('sat');});
+  vsat.addEventListener('click',()=>{if(gstate==='idle')load();else if(gstate!=='failed')show('sat');});
   vmap.addEventListener('click',()=>show('map'));
   new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();load();}},{threshold:.4}).observe(frame);
 }
