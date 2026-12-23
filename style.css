@@ -225,3 +225,4 @@ html{overflow-x:clip}
 @media (min-width:481px) and (max-width:700px) and (min-height:621px){.hero.home img{object-position:50% min(0px,max(100svh - 208.5vw,100svh - 109.5vw - 370px))}}
 @media (max-width:359px){.nav{padding:0 14px;gap:8px}.mark{gap:7px}.mark b{font-size:22px}.mark span{font-size:14px}.menu summary{padding:0 14px}.hero.home .acts .btn{padding:0 11px;font-size:14px}.hero.g{min-height:640px}.hero.g h1{font-size:29px}.hero.g .wrap{bottom:40px}.hero.g .wrap>p:not(.eyebrow){font-size:16px;margin:16px 0 22px}.contact .btn{padding:0 14px;font-size:13.5px}}
 @media (min-width:481px) and (max-width:700px){.hero.home .wrap>h1{text-wrap:balance;max-width:16em}}
+.hero.home{max-height:max(1100px,58vw)}
