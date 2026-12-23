@@ -61,3 +61,27 @@ async function start(){
   addEventListener('resize',()=>requestAnimationFrame(draw));
   if(!calm)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();t0=performance.now();requestAnimationFrame(draw);}},{threshold:.35}).observe(stage);
 }
+
+// Google's photorealistic 3D view of the same hole. It loads only on request, so page views
+// that never ask for it do not count against the daily cap set in Google Cloud.
+const gbox=document.getElementById('gbox'),gbtn=document.getElementById('gbtn'),gmsg=document.getElementById('gmsg');
+const GKEY='AIzaSyDWjTVL8UYdwtB5bgMjRuCVL2aUMnIcpQg';
+const HOLE=[[39.2508575,-94.4796427],[39.2485156,-94.4783652],[39.2463498,-94.4776001]];
+const gfail=()=>{gbox.classList.remove('on');gbox.querySelector('gmp-map-3d')?.remove();gbtn.style.display='none';gmsg.textContent='The Google 3D view is not available right now. It runs on a free daily allowance, so please try again tomorrow.';};
+gbtn.addEventListener('click',async()=>{
+  gbtn.disabled=true;gbtn.textContent='Loading';
+  try{
+    window.gm_authFailure=gfail;
+    await new Promise((ok,no)=>{window.__gm=ok;const s=document.createElement('script');s.src='https://maps.googleapis.com/maps/api/js?key='+GKEY+'&v=beta&loading=async&callback=__gm';s.onerror=no;document.head.append(s);setTimeout(no,15000);});
+    const {Map3DElement,Polyline3DElement}=await google.maps.importLibrary('maps3d');
+    const map=new Map3DElement({center:{lat:39.2484,lng:-94.4786,altitude:270},heading:161,tilt:66,range:820,mode:'SATELLITE'});
+    map.addEventListener('gmp-error',gfail);
+    gbox.append(map);gbox.classList.add('on');
+    try{
+      const pts=HOLE.map(([lat,lng])=>({lat,lng,altitude:0}));
+      const line=new Polyline3DElement({strokeColor:'#ffffff',strokeWidth:7,altitudeMode:'CLAMP_TO_GROUND',drawsOccludedSegments:true});
+      if('path' in line)line.path=pts;else line.coordinates=pts;
+      map.append(line);
+    }catch(e){}
+  }catch(e){gfail();}
+});
