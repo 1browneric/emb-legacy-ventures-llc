@@ -67,7 +67,7 @@ async function start(){
 const gbox=document.getElementById('gbox'),gbtn=document.getElementById('gbtn'),gmsg=document.getElementById('gmsg');
 const GKEY='AIzaSyDWjTVL8UYdwtB5bgMjRuCVL2aUMnIcpQg';
 const HOLE=[[39.2508575,-94.4796427],[39.2485156,-94.4783652],[39.2463498,-94.4776001]];
-const gfail=e=>{const dbg=location.search.includes('debug')?' ['+(e&&(e.message||e.type||e))+']':'';setTimeout(()=>{if(dbg)gmsg.textContent+=dbg;});gbox.classList.remove('on');gbox.querySelector('gmp-map-3d')?.remove();gbtn.style.display='none';gmsg.textContent='The Google 3D view is not available right now. It runs on a free daily allowance, so please try again tomorrow.';};
+const gfail=e=>{const dbg=location.search.includes('debug')?' ['+(e&&(e.message||e.type||e))+']':'';setTimeout(()=>{if(dbg)gmsg.textContent+=dbg;});gbox.classList.remove('on');gbox.querySelector('gmp-map-3d')?.remove();gbtn.style.display='none';gmsg.textContent='The Google 3D view could not start here. It needs a browser with graphics acceleration on, and it runs on a free daily allowance.';};
 gbtn.addEventListener('click',async()=>{
   gbtn.disabled=true;gbtn.textContent='Loading';
   try{
