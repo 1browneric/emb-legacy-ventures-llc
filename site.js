@@ -96,3 +96,11 @@ if(frame){
   vmap.addEventListener('click',()=>show('map'));
   new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();load();}},{threshold:.4}).observe(frame);
 }
+
+// Content arrives as it scrolls into view. The classes are added here, so without scripts everything is simply visible.
+if(!calm&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  const groups=['main section:not(.hero) h2','main section:not(.hero) .eyebrow','.lead','.svc>div','.tile','.consult .txt>*','.rows>div','.hub .phone','.duo h3','.duo p','.duo .btn','.d1 .phone','.d2 img','.report>div>*','.report img','.company p','.paper .cap','.ventures .btn','.contact .acts,.contact .btn'];
+  document.querySelectorAll(groups.join(',')).forEach(el=>{if(el.closest('.book')||el.classList.contains('rv'))return;const sib=[...el.parentElement.children].filter(x=>x.tagName===el.tagName);el.style.setProperty('--d',Math.min(sib.indexOf(el),4)*.09+'s');el.classList.add('rv');io.observe(el);});
+  const bk=document.querySelector('.book');if(bk)io.observe(bk);
+}else{document.querySelector('.book')?.classList.add('in');}

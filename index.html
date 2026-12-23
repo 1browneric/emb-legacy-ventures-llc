@@ -12,15 +12,16 @@
 <meta property="og:image" content="https://1browneric.github.io/emb-legacy-ventures-llc/assets/hero.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2F45'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' font-weight='700' text-anchor='middle' fill='white'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/gelasio.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=16">
+<noscript><style>.book{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <a class="mark" href="#top" aria-label="EMB Legacy Ventures home"><b>EMB</b><span>Legacy Ventures</span></a>
-  <nav aria-label="Main"><a href="#services">Services</a><a href="golf.html">Golf</a><a href="#company">Company</a></nav>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#golf">Golf</a></nav>
   <a class="btn small" href="#contact">Contact</a>
-  <details class="menu" id="menu"><summary>Menu</summary><div><a href="#services">Services</a><a href="golf.html">Golf</a><a href="#company">Company</a><a href="#contact">Contact</a></div></details>
+  <details class="menu" id="menu"><summary>Menu</summary><div><a href="#services">Services</a><a href="#golf">Golf</a><a href="#contact">Contact</a></div></details>
 </header>
 
 <main id="main">
@@ -29,11 +30,11 @@
   <div class="wrap">
     <h1>Building legacy through strategy and ownership.</h1>
     <p>EMB Legacy Ventures advises businesses on strategy, brand and operations, and proves the work on a venture of its own.</p>
-    <div class="acts"><a class="btn white" href="#services">See our services</a><a class="btn line" href="#ventures">See our venture</a></div>
+    <div class="acts"><a class="btn white" href="#services">See our services</a><a class="btn line" href="#golf">See our venture</a></div>
   </div>
 </section>
 
-<section class="services wrap" id="services">
+<section class="services sheet" id="services">
   <h2>Strategy, brand and operations, working together.</h2>
   <div class="svc">
     <div><h3>Strategy and positioning</h3><p>Set the direction, sharpen where you stand in your market and build a growth plan you can carry out.</p></div>
@@ -47,30 +48,72 @@
   <div class="txt">
     <h2>Every engagement starts with a conversation.</h2>
     <p>Tell us where the business is and where you want it to go. We scope the work together.</p>
-    <p>Each engagement is quoted before work begins.</p>
     <a class="btn" href="mailto:emblegacyventuresllc@gmail.com?subject=Consultation">Book a consultation</a>
   </div>
 </section>
 
-<section class="ventures" id="ventures">
+<section class="ventures sheet" id="golf">
   <div class="wrap">
     <p class="eyebrow">Our own venture</p>
     <h2>We run the same playbook on a product of our own.</h2>
     <p class="lead">EMB Golf is where the strategy, brand and operations work gets tested first: Golf Hub, an app that turns a player's own numbers into a caddie, a yardage book and a coaching report.</p>
   </div>
-  <div class="tiles wrap">
-  <a class="tile big" href="golf.html#book"><img src="assets/book-tile.webp" alt="Open yardage book showing a par 4 drawn from above beside its slope and carry numbers" loading="lazy" width="1400" height="1092"><span class="t"><strong>Yardage books</strong><span>Every hole, on paper, in your pocket.</span></span></a>
-  <a class="tile app" href="golf.html#hub"><img src="assets/app.webp" alt="Golf Hub round tracker on a phone" loading="lazy" width="640" height="1313"><span class="t"><strong>Golf Hub</strong><span>Your rounds, courses and practice in one place.</span></span></a>
-  <a class="tile" href="golf.html#advice"><img src="assets/player.webp" alt="Golfer beside a bunker in low sun" loading="lazy" width="1600" height="1130"><span class="t"><strong>Golf advice</strong><span>Equipment and practice, decided on your numbers.</span></span></a>
-</div>
-  <div class="wrap"><a class="btn" href="golf.html">See EMB Golf</a></div>
 </section>
 
-<section class="company wrap" id="company">
-  <h2>A Kansas City company, owner run.</h2>
-  <div>
-    <p>Eric Brown owns and runs EMB Legacy Ventures. He advises businesses and brands, plays competitive amateur golf, and built Golf Hub and his yardage books for his own game first.</p>
-    <p>EMB Legacy Ventures LLC was formed in Missouri in 2026.</p>
+<section class="paper" id="book">
+  <div class="wrap">
+    <h2>Your bag, on the hole.</h2>
+    <div class="book">
+      <div class="pg l">
+        <div class="pgh"><b>Hole 7</b><span class="sw" role="group" aria-label="Map view"><button type="button" id="vsat" aria-pressed="false">Satellite</button><button type="button" id="vmap" aria-pressed="true">Contours</button></span></div>
+        <div class="frame" id="frame"><img src="assets/hole7-map.webp" alt="Hole 7 drawn from above: tee at the bottom, green at the top, arcs at 100, 150, 200 and 250 yards to the green, and a ring where a 271-yard drive finishes" loading="lazy" width="720" height="1290"></div>
+        <p class="pgf" id="pgf">Arcs: yards to the green. Contours: every 5 feet.</p>
+      </div>
+      <div class="pg r">
+        <div class="hd"><b>7</b><div><span>Par 5</span><small>Handicap 1</small></div></div>
+        <dl class="tees"><div><dt>Black</dt><dd>583</dd></div><div><dt>Blue</dt><dd>543</dd></div><div><dt>White</dt><dd>509</dd></div></dl>
+        <h3>The plan</h3>
+        <ol><li><b>Driver, fairway.</b> With roll, a good one leaves about 270.</li><li><b>Lay up left-center</b> to a full wedge number. 114 is a full 52 degree.</li><li><b>Wedge to the left half,</b> under the flag.</li></ol>
+        <h3>Off the tee</h3>
+        <table><thead><tr><th>Club</th><th>Carry</th><th>Leaves</th><th>Lands</th></tr></thead><tbody><tr><td>Driver</td><td>260</td><td>283</td><td>3 ft up</td></tr><tr><td>Mini driver</td><td>240</td><td>303</td><td>4 ft up</td></tr><tr><td>3 hybrid</td><td>220</td><td>323</td><td>4 ft up</td></tr></tbody></table>
+        <h3>At the green</h3>
+        <p>One bunker, right. Miss left. Four feet of fall, back to front, moving right. Stay below the hole.</p>
+        <h3>Your notes</h3>
+        <div class="lines" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="cap">Real sample from one player's bag, blue tees. Yours is built from your own clubs and carry numbers.</p>
+  </div>
+</section>
+
+<section class="duo wrap" id="hub">
+  <div class="d1">
+    <div class="phone"><img src="assets/caddie.webp" alt="Golf Hub caddie answering 156 yards into a 12 mph wind with a club" loading="lazy" width="640" height="1313"></div>
+    <div>
+      <h3>Golf Hub on the course.</h3>
+      <p>Track the round and ask the caddie. It picks the club from your own carry numbers and the wind.</p>
+      <a class="btn" href="mailto:emblegacyventuresllc@gmail.com?subject=Golf%20Hub%20beta%20test">Beta test today</a>
+    </div>
+  </div>
+  <div class="d2">
+    <img src="assets/report.webp" alt="Three pages of a sample session review: a summary with the one fix, a drill and a verdict for each club; a 5 iron page with carry numbers and strike marks on the club face; and a shot dispersion chart" loading="lazy" width="1500" height="1250">
+    <h3>Turn a practice session into a review.</h3>
+    <p>See what changed, why it changed, and how you are improving across sessions.</p>
+  </div>
+</section>
+
+<section class="terrain short" id="books">
+  <div class="stage" id="stage"><picture><source media="(max-width:1100px)" srcset="assets/terrain-phone.webp"><img src="assets/terrain.webp" alt="Three-dimensional elevation model of a par 5, with the tee shot and second shot marked" loading="lazy" width="1600" height="1000"></picture></div>
+  <div class="wrap">
+    <div class="lede">
+      <h2>We start with the ground itself.</h2>
+      <p>Public laser surveys record the height of a golf course every few feet. We use them to work out what a tee shot really carries, what it leaves, and how far the hole climbs or falls.</p>
+      <a class="btn white" href="golf.html">See more of EMB Golf</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Par</dt><dd>5</dd></div><div><dt>Yards</dt><dd>543</dd></div><div><dt>Tee to green</dt><dd>14 ft down</dd></div>
+    </dl>
+    <p class="cap">A real Kansas City par 5, drawn from USGS elevation data. Heights are exaggerated so the slopes show.</p>
   </div>
 </section>
 
@@ -83,9 +126,9 @@
 
 <footer><div class="wrap">
   <a class="mark" href="#top"><b>EMB</b><span>Legacy Ventures</span></a>
-  <nav aria-label="Footer"><a href="#services">Services</a><a href="golf.html">Golf</a><a href="golf.html#hub">Golf Hub</a><a href="#company">Company</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Footer"><a href="#services">Services</a><a href="#golf">Golf</a><a href="#hub">Golf Hub</a><a href="#contact">Contact</a></nav>
   <p>&copy; 2026 EMB Legacy Ventures LLC. Kansas City, Missouri.</p>
 </div></footer>
-<script src="site.js?v=13" defer></script>
+<script src="site.js?v=16" defer></script>
 </body>
 </html>
