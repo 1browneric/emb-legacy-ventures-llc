@@ -74,7 +74,7 @@ if(frame){
   const NOTE={map:'Arcs: yards to the green. Contours: every 5 feet.',sat:'Google satellite view with the line of play. Drag to look around.'};
   let gmap=null,gstate='idle';
   const show=v=>{const sat=v==='sat'&&gmap;frame.classList.toggle('sat',!!sat);if(gmap)gmap.style.display=sat?'':'none';vsat.setAttribute('aria-pressed',sat?'true':'false');vmap.setAttribute('aria-pressed',sat?'false':'true');pgf.textContent=NOTE[sat?'sat':'map'];};
-  const fail=()=>{gstate='failed';gmap?.remove();gmap=null;const n=document.getElementById('pgf');if(n&&!n.dataset.f){n.dataset.f=1;n.textContent='Satellite view is unavailable right now. '+n.textContent;}vsat.disabled=true;vsat.title='Satellite view is not available on this device right now';show('map');};
+  const fail=()=>{gstate='failed';gmap?.remove();gmap=null;vsat.disabled=true;vsat.title='Satellite view is not available on this device right now';show('map');const n=document.getElementById('pgf');if(n&&!n.dataset.f){n.dataset.f=1;n.textContent='Satellite view is unavailable right now. '+n.textContent;}};
   const load=async()=>{
     if(gstate!=='idle')return;gstate='loading';
     try{
