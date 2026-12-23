@@ -12,7 +12,7 @@ document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))men
 const stage=document.getElementById('stage');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let started=false;
-if(stage)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)&&!started){started=true;o.disconnect();start().catch(()=>{});}},{rootMargin:'500px'}).observe(stage);
+if(stage&&innerWidth>700&&!(navigator.connection&&navigator.connection.saveData))new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)&&!started){started=true;o.disconnect();start().catch(()=>{});}},{rootMargin:'500px'}).observe(stage);
 
 async function start(){
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/three.min.js';s.onload=ok;s.onerror=no;document.head.append(s);});
@@ -74,7 +74,7 @@ if(frame){
   const NOTE={map:'Arcs: yards to the green. Contours: every 5 feet.',sat:'Google satellite view with the line of play. Drag to look around.'};
   let gmap=null,gstate='idle';
   const show=v=>{const sat=v==='sat'&&gmap;frame.classList.toggle('sat',!!sat);if(gmap)gmap.style.display=sat?'':'none';vsat.setAttribute('aria-pressed',sat?'true':'false');vmap.setAttribute('aria-pressed',sat?'false':'true');pgf.textContent=NOTE[sat?'sat':'map'];};
-  const fail=()=>{gstate='failed';gmap?.remove();gmap=null;vsat.disabled=true;vsat.title='Satellite view is not available on this device right now';show('map');};
+  const fail=()=>{gstate='failed';gmap?.remove();gmap=null;const n=document.getElementById('pgf');if(n&&!n.dataset.f){n.dataset.f=1;n.textContent='Satellite view is unavailable right now. '+n.textContent;}vsat.disabled=true;vsat.title='Satellite view is not available on this device right now';show('map');};
   const load=async()=>{
     if(gstate!=='idle')return;gstate='loading';
     try{
@@ -108,7 +108,7 @@ if(!calm&&'IntersectionObserver' in window){
 // The route through the services section draws itself as the page scrolls, like a line of play, and each stop appears as the line reaches it.
 const route=document.getElementById('route');
 if(route&&!calm&&matchMedia('(min-width:1101px)').matches){
-  const stops=[...route.querySelectorAll('.stop')],mks=[...route.querySelectorAll('.mk')],at=[.02,.34,.66],rp=document.getElementById('rpath');stops.forEach(s=>s.classList.add('wait'));mks.forEach(s=>s.classList.add('wait'));
+  const stops=[...route.querySelectorAll('.stop')],mks=[...route.querySelectorAll('.mk')],at=[.02,.3,.5],rp=document.getElementById('rpath');stops.forEach(s=>s.classList.add('wait'));mks.forEach(s=>s.classList.add('wait'));
   let tick=false;const upd=()=>{tick=false;const r=route.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height*.75)));rp.style.strokeDashoffset=1-p;stops.forEach((s,i)=>{if(p>=at[i]){s.classList.remove('wait');mks[i]&&mks[i].classList.remove('wait');}});};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();
 }
