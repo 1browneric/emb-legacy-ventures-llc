@@ -6,6 +6,9 @@ const menu=document.getElementById('menu');
 menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
 menu.addEventListener('toggle',()=>nav.classList.toggle('on',menu.open||scrollY>60));
 
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
+document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
+
 const stage=document.getElementById('stage');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let started=false;
@@ -42,19 +45,19 @@ async function start(){
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,20,8),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));pole.position.copy(pin);pole.position.y+=10;scene.add(pole);
   const flag=new THREE.Mesh(new THREE.PlaneGeometry(11,6.5),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,fog:false}));flag.position.copy(pin);flag.position.add(new THREE.Vector3(5.5,17,0));scene.add(flag);
   const mid=tee.clone().lerp(pin,.5);
-  let W=0,H=0,vis=true;const t0=performance.now();
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(stage);
-  const draw=now=>{
-    if(vis){
-      if(stage.clientWidth!==W||stage.clientHeight!==H){W=stage.clientWidth;H=stage.clientHeight;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();}
-      const wide=W>900,s=calm?99:(now-t0)/1000,a=.62+(calm?0:Math.sin(s*.1)*.16),R=wide?500:860;
-      cam.position.set(mid.x+Math.sin(a)*R,mid.y+(wide?215:380),mid.z+Math.cos(a)*R);
-      cam.lookAt(mid.x-(wide?95:0),mid.y-(wide?25:10),mid.z+(wide?40:20));
-      shots.forEach((m,i)=>{const p=Math.max(0,Math.min(1,(s-.6-i*1.5)/1.4));m.geometry.setDrawRange(0,Math.floor((1-Math.pow(1-p,3))*120)*48);});
-      r.render(scene,cam);stage.classList.add('live');
-    }
-    if(!calm)requestAnimationFrame(draw);
+  let W=0,H=0,t0=null;
+  // The shots play once, when the hole is properly in view, and then the scene rests.
+  const END=6,draw=now=>{
+    if(stage.clientWidth!==W||stage.clientHeight!==H){W=stage.clientWidth;H=stage.clientHeight;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();}
+    const s=calm?END:t0===null?0:Math.min(END,(now-t0)/1000),wide=innerWidth>1100;
+    const turn=1-Math.pow(1-s/END,3),a=.4+turn*.24,R=wide?500*Math.max(1,1.5/cam.aspect):860/Math.max(1,Math.min(1.5,cam.aspect));
+    cam.position.set(mid.x+Math.sin(a)*R,mid.y+R*(wide?.43:.44),mid.z+Math.cos(a)*R);
+    cam.lookAt(mid.x-(wide?95:0),mid.y-(wide?25:cam.aspect<1?70:20),mid.z+(wide?40:20));
+    shots.forEach((m,i)=>{const p=Math.max(0,Math.min(1,(s-.5-i*1.5)/1.4));m.geometry.setDrawRange(0,Math.floor((1-Math.pow(1-p,3))*120)*48);});
+    r.render(scene,cam);stage.classList.add('live');
+    if(t0!==null&&s<END)requestAnimationFrame(draw);
   };
   requestAnimationFrame(draw);
-  if(calm)addEventListener('resize',()=>requestAnimationFrame(draw));
+  addEventListener('resize',()=>requestAnimationFrame(draw));
+  if(!calm)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();t0=performance.now();requestAnimationFrame(draw);}},{threshold:.35}).observe(stage);
 }
