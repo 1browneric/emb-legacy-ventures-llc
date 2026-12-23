@@ -226,3 +226,12 @@ html{overflow-x:clip}
 @media (max-width:359px){.nav{padding:0 14px;gap:8px}.mark{gap:7px}.mark b{font-size:22px}.mark span{font-size:14px}.menu summary{padding:0 14px}.hero.home .acts .btn{padding:0 11px;font-size:14px}.hero.g{min-height:640px}.hero.g h1{font-size:29px}.hero.g .wrap{bottom:40px}.hero.g .wrap>p:not(.eyebrow){font-size:16px;margin:16px 0 22px}.contact .btn{padding:0 14px;font-size:13.5px}}
 @media (min-width:481px) and (max-width:700px){.hero.home .wrap>h1{text-wrap:balance;max-width:16em}}
 .hero.home{max-height:max(1100px,58vw)}
+@media (min-width:1101px) and (max-aspect-ratio:4/3),(min-width:901px) and (max-width:1100px) and (max-aspect-ratio:4/3) and (max-height:980px){
+ .hero.home .wrap{--l:max(48px,calc((100vw - 1280px)/2));--h:min(100vh,1100px);--c:calc(min(46.4vw,50vw - var(--h)*.048) - var(--l) - 30px);display:grid;grid-template-columns:var(--c) minmax(0,1fr);column-gap:64px;align-items:end;bottom:96px}
+ .hero.home .wrap>h1{grid-column:1;grid-row:1/3;font-size:calc(var(--c)/10.8);max-width:none;margin:0;align-self:end}
+ .hero.home .wrap>p{grid-column:2;grid-row:1;max-width:36ch;margin:0 0 20px;font-size:clamp(16px,1.3vw,19px)}
+ .hero.home .wrap>.acts{grid-column:2;grid-row:2;margin:0}
+}
+@media (min-width:901px) and (max-width:1100px) and (max-aspect-ratio:4/3) and (max-height:980px){.hero.home .wrap{--l:22px;bottom:64px}}
+@media (min-width:901px) and (max-width:1000px) and (max-aspect-ratio:4/3) and (max-height:980px){.hero.home .wrap{--c:calc(max(46.4vw,30vw + var(--h)*.2187) - var(--l) - 30px)}}
+@media (min-width:1101px){.s1{top:32%}}
