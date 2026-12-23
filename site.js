@@ -100,7 +100,18 @@ if(frame){
 // Content arrives as it scrolls into view. The classes are added here, so without scripts everything is simply visible.
 if(!calm&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-  const groups=['main section:not(.hero) h2','main section:not(.hero) .eyebrow','.lead','.svc>div','.tile','.consult .txt>*','.rows>div','.hub .phone','.duo h3','.duo p','.duo .btn','.d1 .phone','.d2 img','.report>div>*','.report img','.company p','.paper .cap','.ventures .btn','.contact .acts,.contact .btn'];
+  const groups=['main section:not(.hero) h2','main section:not(.hero) .eyebrow','.lead','.tile','.closer>*','.rows>div','.hub .phone','.duo h3','.duo p','.duo .btn','.d1 .phone','.d2 img','.report>div>*','.report img','.company p','.paper .cap','.ventures .btn','.contact .acts,.contact .btn'];
   document.querySelectorAll(groups.join(',')).forEach(el=>{if(el.closest('.book')||el.classList.contains('rv'))return;const sib=[...el.parentElement.children].filter(x=>x.tagName===el.tagName);el.style.setProperty('--d',Math.min(sib.indexOf(el),4)*.09+'s');el.classList.add('rv');io.observe(el);});
   const bk=document.querySelector('.book');if(bk)io.observe(bk);
 }else{document.querySelector('.book')?.classList.add('in');}
+
+// The route through the services section draws itself as the page scrolls, like a line of play, and each stop appears as the line reaches it.
+const route=document.getElementById('route');
+if(route&&!calm&&matchMedia('(min-width:1101px)').matches){
+  const stops=[...route.querySelectorAll('.stop')],mks=[...route.querySelectorAll('.mk')],at=[.04,.46,.9];stops.forEach(s=>s.classList.add('wait'));mks.forEach(s=>s.classList.add('wait'));
+  let tick=false;const upd=()=>{tick=false;const r=route.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.78-r.top)/(r.height+vh*.18)));route.style.setProperty('--off',1-p);stops.forEach((s,i)=>{if(p>=at[i]){s.classList.remove('wait');mks[i]&&mks[i].classList.remove('wait');}});};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();
+}
+
+// Opening move (web kit: anime.js): the headline, line and buttons rise into place in order, once.
+if(window.anime&&!calm){const els=document.querySelectorAll('.hero .wrap>*');if(els.length)anime.animate(els,{opacity:[0,1],translateY:[26,0],duration:1100,delay:anime.stagger(140,{start:150}),ease:'outExpo'});}
