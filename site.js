@@ -12,7 +12,7 @@ document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))men
 const stage=document.getElementById('stage');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let started=false;
-new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)&&!started){started=true;o.disconnect();start().catch(()=>{});}},{rootMargin:'500px'}).observe(stage);
+if(stage)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)&&!started){started=true;o.disconnect();start().catch(()=>{});}},{rootMargin:'500px'}).observe(stage);
 
 async function start(){
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/three.min.js';s.onload=ok;s.onerror=no;document.head.append(s);});
@@ -62,26 +62,37 @@ async function start(){
   if(!calm)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();t0=performance.now();requestAnimationFrame(draw);}},{threshold:.35}).observe(stage);
 }
 
-// Google's photorealistic 3D view of the same hole. It loads only on request, so page views
-// that never ask for it do not count against the daily cap set in Google Cloud.
-const gbox=document.getElementById('gbox'),gbtn=document.getElementById('gbtn'),gmsg=document.getElementById('gmsg');
-const GKEY='AIzaSyDWjTVL8UYdwtB5bgMjRuCVL2aUMnIcpQg';
-const HOLE=[[39.2508575,-94.4796427],[39.2485156,-94.4783652],[39.2463498,-94.4776001]];
-const gfail=e=>{const dbg=location.search.includes('debug')?' ['+(e&&(e.message||e.type||e))+']':'';setTimeout(()=>{if(dbg)gmsg.textContent+=dbg;});gbox.classList.remove('on');gbox.querySelector('gmp-map-3d')?.remove();gbtn.style.display='none';gmsg.textContent='The Google 3D view could not start here. It needs a browser with graphics acceleration on, and it runs on a free daily allowance.';};
-gbtn.addEventListener('click',async()=>{
-  gbtn.disabled=true;gbtn.textContent='Loading';
-  try{
-    window.gm_authFailure=()=>gfail(new Error('auth'));
-    await new Promise((ok,no)=>{window.__gm=ok;const s=document.createElement('script');s.src='https://maps.googleapis.com/maps/api/js?key='+GKEY+'&v=beta&loading=async&callback=__gm';s.onerror=()=>no(new Error('script blocked'));document.head.append(s);setTimeout(()=>no(new Error('timeout')),15000);});
-    const {Map3DElement,Polyline3DElement}=await google.maps.importLibrary('maps3d');
-    const map=new Map3DElement({center:{lat:39.2484,lng:-94.4786,altitude:270},heading:161,tilt:66,range:820,mode:'SATELLITE'});
-    map.addEventListener('gmp-error',gfail);
-    gbox.append(map);gbox.classList.add('on');
+
+// The yardage book's left page. It opens on the drawn contour map; when the page scrolls into
+// view it swaps to Google's 3D satellite view of the same hole. If Google cannot start (no
+// graphics acceleration, or the free daily cap set in Google Cloud is used up) the drawn map stays.
+const frame=document.getElementById('frame');
+if(frame){
+  const vsat=document.getElementById('vsat'),vmap=document.getElementById('vmap'),pgf=document.getElementById('pgf');
+  const GKEY='AIzaSyDWjTVL8UYdwtB5bgMjRuCVL2aUMnIcpQg';
+  const HOLE=[[39.2508575,-94.4796427],[39.2485156,-94.4783652],[39.2463498,-94.4776001]];
+  const NOTE={map:'Arcs: yards to the green. Contours: every 5 feet.',sat:'Google satellite view with the line of play. Drag to look around.'};
+  let gmap=null,gstate='idle';
+  const show=v=>{const sat=v==='sat'&&gmap;frame.classList.toggle('sat',!!sat);if(gmap)gmap.style.display=sat?'':'none';vsat.setAttribute('aria-pressed',sat?'true':'false');vmap.setAttribute('aria-pressed',sat?'false':'true');pgf.textContent=NOTE[sat?'sat':'map'];};
+  const fail=()=>{gstate='failed';gmap?.remove();gmap=null;vsat.disabled=true;vsat.title='Satellite view is not available on this device right now';show('map');};
+  const load=async()=>{
+    if(gstate!=='idle')return;gstate='loading';
     try{
-      const pts=HOLE.map(([lat,lng])=>({lat,lng,altitude:0}));
-      const line=new Polyline3DElement({strokeColor:'#ffffff',strokeWidth:7,altitudeMode:'CLAMP_TO_GROUND',drawsOccludedSegments:true});
-      if('path' in line)line.path=pts;else line.coordinates=pts;
-      map.append(line);
-    }catch(e){}
-  }catch(e){gfail();}
-});
+      window.gm_authFailure=fail;
+      await new Promise((ok,no)=>{window.__gm=ok;const s=document.createElement('script');s.src='https://maps.googleapis.com/maps/api/js?key='+GKEY+'&v=beta&loading=async&callback=__gm';s.onerror=no;document.head.append(s);setTimeout(no,15000);});
+      const {Map3DElement,Polyline3DElement}=await google.maps.importLibrary('maps3d');
+      gmap=new Map3DElement({center:{lat:39.24855,lng:-94.47862,altitude:270},heading:161,tilt:52,range:640,mode:'SATELLITE',defaultUIHidden:true});
+      gmap.addEventListener('gmp-error',fail);
+      frame.append(gmap);gstate='ready';show('sat');
+      try{
+        const pts=HOLE.map(([lat,lng])=>({lat,lng,altitude:0}));
+        const line=new Polyline3DElement({strokeColor:'#ffffff',strokeWidth:6,altitudeMode:'CLAMP_TO_GROUND',drawsOccludedSegments:true});
+        if('path' in line)line.path=pts;else line.coordinates=pts;
+        gmap.append(line);
+      }catch(e){}
+    }catch(e){fail();}
+  };
+  vsat.addEventListener('click',()=>{if(gstate==='idle')load();else show('sat');});
+  vmap.addEventListener('click',()=>show('map'));
+  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();load();}},{threshold:.4}).observe(frame);
+}
