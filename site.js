@@ -37,13 +37,13 @@ async function start(){
   const cloud=(p,co,size,o)=>{const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(p,3));ge.setAttribute('color',new THREE.Float32BufferAttribute(co,3));const m=new THREE.Points(ge,new THREE.PointsMaterial({size,vertexColors:true,transparent:o<1,opacity:o,sizeAttenuation:true}));scene.add(m);};
   cloud(pts,cols,1.75,1);cloud(tp,tc,1.25,.9);
   const V=(p,l=1)=>new THREE.Vector3(p[0],at(p[0],p[1])+l,-p[1]);
-  const [tee,land,pin]=d.line.map(p=>V(p));
+  const L=d.line,dd=Math.hypot(L[2][0]-L[1][0],L[2][1]-L[1][1]),kq=1-(114/272),lay2=[L[1][0]+(L[2][0]-L[1][0])*kq,L[1][1]+(L[2][1]-L[1][1])*kq];const [tee,land,pin]=L.map(p=>V(p)),lay=V(lay2);
   const arc=(a,b,f)=>{const m=a.clone().lerp(b,.5);m.y=Math.max(a.y,b.y)+a.distanceTo(b)*f;return new THREE.QuadraticBezierCurve3(a,m,b);};
-  const shots=[arc(tee,land,.36),arc(land,pin,.32)].map(cv=>{const m=new THREE.Mesh(new THREE.TubeGeometry(cv,120,.75,8),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));scene.add(m);return m;});
+  const shots=[arc(tee,land,.36),arc(land,lay,.3),arc(lay,pin,.42)].map(cv=>{const m=new THREE.Mesh(new THREE.TubeGeometry(cv,120,.75,8),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));scene.add(m);return m;});
   const ring=(p,R)=>{const m=new THREE.Mesh(new THREE.RingGeometry(R-1.1,R,64),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,fog:false}));m.rotation.x=-Math.PI/2;m.position.copy(p);m.position.y+=2;scene.add(m);};
-  ring(land,14);ring(pin,9);
+  ring(land,14);ring(lay,10);ring(pin,9);
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,20,8),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));pole.position.copy(pin);pole.position.y+=10;scene.add(pole);
-  const flag=new THREE.Mesh(new THREE.PlaneGeometry(11,6.5),new THREE.MeshBasicMaterial({color:0xF2C14E,side:THREE.DoubleSide,fog:false}));flag.position.copy(pin);flag.position.add(new THREE.Vector3(5.5,17,0));scene.add(flag);
+  const flag=new THREE.Mesh(new THREE.PlaneGeometry(11,6.5),new THREE.MeshBasicMaterial({color:0xD9A441,side:THREE.DoubleSide,fog:false}));flag.position.copy(pin);flag.position.add(new THREE.Vector3(5.5,17,0));scene.add(flag);
   const mid=tee.clone().lerp(pin,.5);
   let W=0,H=0,t0=null;
   // The shots play once, when the hole is properly in view, and then the scene rests.
@@ -53,7 +53,7 @@ async function start(){
     const turn=1-Math.pow(1-s/END,3),a=.4+turn*.24,R=wide?500*Math.max(1,1.5/cam.aspect):860/Math.max(1,Math.min(1.5,cam.aspect));
     cam.position.set(mid.x+Math.sin(a)*R,mid.y+R*(wide?.43:.44),mid.z+Math.cos(a)*R);
     cam.lookAt(mid.x-(wide?95:0),mid.y-(wide?25:cam.aspect<1?70:20),mid.z+(wide?40:20));
-    shots.forEach((m,i)=>{const p=Math.max(0,Math.min(1,(s-.5-i*1.5)/1.4));m.geometry.setDrawRange(0,Math.floor((1-Math.pow(1-p,3))*120)*48);});
+    shots.forEach((m,i)=>{const p=Math.max(0,Math.min(1,(s-.5-i*1.25)/1.3));m.geometry.setDrawRange(0,Math.floor((1-Math.pow(1-p,3))*120)*48);});
     r.render(scene,cam);stage.classList.add('live');
     if(t0!==null&&s<END)requestAnimationFrame(draw);
   };
@@ -108,10 +108,10 @@ if(!calm&&'IntersectionObserver' in window){
 // The route through the services section draws itself as the page scrolls, like a line of play, and each stop appears as the line reaches it.
 const route=document.getElementById('route');
 if(route&&!calm&&matchMedia('(min-width:1101px)').matches){
-  const stops=[...route.querySelectorAll('.stop')],mks=[...route.querySelectorAll('.mk')],at=[.04,.46,.9];stops.forEach(s=>s.classList.add('wait'));mks.forEach(s=>s.classList.add('wait'));
-  let tick=false;const upd=()=>{tick=false;const r=route.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.78-r.top)/(r.height+vh*.18)));route.style.setProperty('--off',1-p);stops.forEach((s,i)=>{if(p>=at[i]){s.classList.remove('wait');mks[i]&&mks[i].classList.remove('wait');}});};
+  const stops=[...route.querySelectorAll('.stop')],mks=[...route.querySelectorAll('.mk')],at=[.02,.34,.66],rp=document.getElementById('rpath');stops.forEach(s=>s.classList.add('wait'));mks.forEach(s=>s.classList.add('wait'));
+  let tick=false;const upd=()=>{tick=false;const r=route.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height*.75)));rp.style.strokeDashoffset=1-p;stops.forEach((s,i)=>{if(p>=at[i]){s.classList.remove('wait');mks[i]&&mks[i].classList.remove('wait');}});};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();
 }
 
-// Opening move (web kit: anime.js): the headline, line and buttons rise into place in order, once.
-if(window.anime&&!calm){const els=document.querySelectorAll('.hero .wrap>*');if(els.length)anime.animate(els,{opacity:[0,1],translateY:[26,0],duration:1100,delay:anime.stagger(140,{start:150}),ease:'outExpo'});}
+// Count-up (web kit: anime.js): the hole's yardage counts up once when the terrain comes into view.
+if(window.anime&&!calm){document.querySelectorAll('.facts dd').forEach(el=>{const n=+el.textContent;if(!(n>99))return;const o={v:0};new IntersectionObserver((e,ob)=>{if(e.some(x=>x.isIntersecting)){ob.disconnect();anime.animate(o,{v:n,duration:1400,ease:'outExpo',onUpdate:()=>{el.textContent=Math.round(o.v);},onComplete:()=>{el.textContent=n;}});}},{threshold:.6}).observe(el);});}
