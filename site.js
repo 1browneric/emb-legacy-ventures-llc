@@ -16,7 +16,7 @@ if(stage&&innerWidth>700&&!(navigator.connection&&navigator.connection.saveData)
 
 async function start(){
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/three.min.js';s.onload=ok;s.onerror=no;document.head.append(s);});
-  const d=await (await fetch('assets/hole.json?v=59')).json();
+  const d=await (await fetch('assets/hole.json?v=60')).json();
   const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   const g=bytes(d.g),h=bytes(d.h),wm=d.w?bytes(d.w):null,{nx,ny,cell:c}=d,EX=2.2;
   const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));stage.append(r.domElement);
@@ -32,10 +32,10 @@ async function start(){
     const l=g[n]-g[j*nx+Math.max(0,i-1)]+(g[n]-g[Math.max(0,j-1)*nx+i]);
     k.copy(u<.5?A:B).lerp(u<.5?B:C,u<.5?u*2:(u-.5)*1.5).multiplyScalar(Math.max(.55,Math.min(1.9,1.2+l*.2)));
     if(wm&&wm[n])k.setRGB(.30,.56,.78);pts.push(x,y,z);cols.push(k.r,k.g,k.b);
-    const t=h[n]*d.hs;if(t>2.5)for(let q=0;q<4;q++){tp.push(x+(rnd()-.5)*2.4,y+t*1.25*(.35+.65*Math.sqrt(rnd())),z+(rnd()-.5)*2.4);const b=.4+rnd()*.42;tc.push(b*.5,b*.95,b*.55);}
+    const t=h[n]*d.hs;if(t>2.5)for(let q=0;q<(c<2?2:4);q++){tp.push(x+(rnd()-.5)*2.4*c/2,y+t*1.25*(.35+.65*Math.sqrt(rnd())),z+(rnd()-.5)*2.4*c/2);const b=.4+rnd()*.42;tc.push(b*.5,b*.95,b*.55);}
   }
   const cloud=(p,co,size,o)=>{const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(p,3));ge.setAttribute('color',new THREE.Float32BufferAttribute(co,3));const m=new THREE.Points(ge,new THREE.PointsMaterial({size,vertexColors:true,transparent:o<1,opacity:o,sizeAttenuation:true}));scene.add(m);};
-  cloud(pts,cols,1.75,1);cloud(tp,tc,1.25,.9);
+  cloud(pts,cols,c<2?1.25:1.75,1);cloud(tp,tc,c<2?.95:1.25,.9);
   const V=(p,l=1)=>new THREE.Vector3(p[0],at(p[0],p[1])+l,-p[1]);
   const LP=d.line.map(p=>V(p)),tee=LP[0],pin=LP[LP.length-1],SC=Math.max(.5,Math.min(1,d.len/440));
   const arc=(a,b,f)=>{const m=a.clone().lerp(b,.5);m.y=Math.max(a.y,b.y)+a.distanceTo(b)*f;return new THREE.QuadraticBezierCurve3(a,m,b);};
