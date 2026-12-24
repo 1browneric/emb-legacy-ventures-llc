@@ -83,7 +83,7 @@ if(frame){
       if(gstate==='failed')return;
       const {Map3DElement,Polyline3DElement}=await google.maps.importLibrary('maps3d');
       if(gstate==='failed')return;
-      gmap=new Map3DElement({center:{lat:33.49555,lng:-82.02425,altitude:58},heading:338,tilt:52,range:600,mode:'SATELLITE',defaultUIHidden:true});
+      gmap=new Map3DElement({center:{lat:33.49555,lng:-82.02445,altitude:58},heading:333,tilt:28,range:860,mode:'SATELLITE',defaultUIHidden:true});
       gmap.addEventListener('gmp-error',fail);
       frame.append(gmap);gstate='ready';show('sat');
       try{
