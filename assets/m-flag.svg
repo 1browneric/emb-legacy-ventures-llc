@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs>
+<linearGradient id="turf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD08A"/><stop offset="1" stop-color="#3F9A57"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7443"/><stop offset="1" stop-color="#1B4F30"/></linearGradient>
+<radialGradient id="ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#F3F5F8"/><stop offset="1" stop-color="#B9C3D0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3CD75"/><stop offset=".55" stop-color="#D9A441"/><stop offset="1" stop-color="#A97722"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F7FA"/><stop offset=".5" stop-color="#AEB9C6"/><stop offset="1" stop-color="#6F7D8D"/></linearGradient>
+<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C5CED9"/><stop offset="1" stop-color="#7C8999"/></linearGradient>
+<radialGradient id="disc" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#2D5E86"/><stop offset=".55" stop-color="#123650"/><stop offset="1" stop-color="#081C2B"/></radialGradient>
+<clipPath id="top"><ellipse cx="60" cy="80" rx="46" ry="17"/></clipPath><clipPath id="round"><circle cx="60" cy="60" r="54"/></clipPath>
+</defs><circle cx="60" cy="62" r="54" fill="#0B2233" opacity=".18"/><circle cx="60" cy="60" r="54" fill="url(#disc)"/><g clip-path="url(#round)"><g transform="translate(0 6)"><path d="M-20 80v60h160V80z" fill="url(#edge)"/><ellipse cx="60" cy="84" rx="80" ry="24" fill="url(#turf)"/><ellipse cx="76" cy="84" rx="16" ry="3.600" fill="#0B2233" opacity=".2"/>
+<ellipse cx="60" cy="80" rx="8" ry="3" fill="#123322"/><ellipse cx="60" cy="80.800" rx="6.500" ry="2" fill="#08170F"/>
+<rect x="58.500" y="11" width="3" height="69.500" rx="1.500" fill="url(#steel)"/>
+<path d="M61.500 14C72 9 79 21 94 15l-4 20C76 40 71 29 61.500 34z" fill="url(#gold)"/><path d="M76 16.800c-2 6-2 12 0 18.700" stroke="#8A5F18" stroke-opacity=".35" stroke-width="5" fill="none"/>
+<circle cx="60" cy="11" r="2.600" fill="#F3CD75"/></g></g><circle cx="60" cy="60" r="52.500" fill="none" stroke="url(#gold)" stroke-width="3"/><path d="M22 38a44 44 0 0 1 40-24" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
