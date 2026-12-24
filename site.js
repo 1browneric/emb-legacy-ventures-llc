@@ -117,3 +117,6 @@ if(route&&!calm&&matchMedia('(min-width:1101px)').matches){
 
 // Count-up (web kit: anime.js): the hole's yardage counts up once when the terrain comes into view.
 if(window.anime&&!calm){document.querySelectorAll('.facts dd').forEach(el=>{const n=+el.textContent;if(!(n>99))return;const o={v:0};new IntersectionObserver((e,ob)=>{if(e.some(x=>x.isIntersecting)){ob.disconnect();anime.animate(o,{v:n,duration:1400,ease:'outExpo',onUpdate:()=>{el.textContent=Math.round(o.v);},onComplete:()=>{el.textContent=n;}});}},{threshold:.6}).observe(el);});}
+
+// The address is put together on click so it is not sitting in the page for harvesters.
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-m]');if(!a)return;e.preventDefault();const u=['emblegacy','venturesllc'].join(''),d=['gmail','com'].join('.'),q=a.dataset.m;location.href='mai'+'lto:'+u+'@'+d+(q?'?subject='+q:'');});
