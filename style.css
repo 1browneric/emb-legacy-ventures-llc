@@ -236,3 +236,6 @@ html{overflow-x:clip}
 @media (min-width:901px) and (max-width:1000px) and (max-aspect-ratio:4/3) and (max-height:980px){.hero.home .wrap{--c:calc(max(46.4vw,30vw + var(--h)*.2187) - var(--l) - 30px)}}
 @media (min-width:1101px){.s1{top:32%}}
 @media (min-width:701px) and (max-width:900px) and (max-aspect-ratio:4/3){.hero.home .acts{flex-wrap:nowrap;gap:10px}.hero.home .acts .btn{padding:0 16px;font-size:15px}}
+
+.contact:before{display:none}
+.hero.g+.terrain{padding-bottom:calc(var(--tp,90px) + 40px)}
