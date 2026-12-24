@@ -18,7 +18,7 @@ async function start(){
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/three.min.js';s.onload=ok;s.onerror=no;document.head.append(s);});
   const d=await (await fetch('assets/hole.json')).json();
   const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-  const g=bytes(d.g),h=bytes(d.h),{nx,ny,cell:c}=d,EX=2.2;
+  const g=bytes(d.g),h=bytes(d.h),wm=d.w?bytes(d.w):null,{nx,ny,cell:c}=d,EX=2.2;
   const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));stage.append(r.domElement);
   const scene=new THREE.Scene();scene.background=new THREE.Color(0x071A28);scene.fog=new THREE.Fog(0x071A28,560,1300);
   const cam=new THREE.PerspectiveCamera(34,1,1,3000);
@@ -31,7 +31,7 @@ async function start(){
     // light the slope so the ground reads as a surface
     const l=g[n]-g[j*nx+Math.max(0,i-1)]+(g[n]-g[Math.max(0,j-1)*nx+i]);
     k.copy(u<.5?A:B).lerp(u<.5?B:C,u<.5?u*2:(u-.5)*1.5).multiplyScalar(Math.max(.55,Math.min(1.9,1.2+l*.2)));
-    pts.push(x,y,z);cols.push(k.r,k.g,k.b);
+    if(wm&&wm[n])k.setRGB(.30,.56,.78);pts.push(x,y,z);cols.push(k.r,k.g,k.b);
     const t=h[n]*d.hs;if(t>2.5)for(let q=0;q<4;q++){tp.push(x+(rnd()-.5)*2.4,y+t*1.25*(.35+.65*Math.sqrt(rnd())),z+(rnd()-.5)*2.4);const b=.4+rnd()*.42;tc.push(b*.5,b*.95,b*.55);}
   }
   const cloud=(p,co,size,o)=>{const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(p,3));ge.setAttribute('color',new THREE.Float32BufferAttribute(co,3));const m=new THREE.Points(ge,new THREE.PointsMaterial({size,vertexColors:true,transparent:o<1,opacity:o,sizeAttenuation:true}));scene.add(m);};
@@ -70,7 +70,7 @@ const frame=document.getElementById('frame');
 if(frame){
   const vsat=document.getElementById('vsat'),vmap=document.getElementById('vmap'),pgf=document.getElementById('pgf');
   const GKEY='AIzaSyDWjTVL8UYdwtB5bgMjRuCVL2aUMnIcpQg';
-  const HOLE=[[39.2508575,-94.4796427],[39.2481329,-94.4782300],[39.2463498,-94.4776001]];
+  const HOLE=[[33.493737,-82.023519],[33.496299,-82.023573],[33.497083,-82.025555]];
   const NOTE={map:'Arcs: yards to the green. Contours: every 5 feet.',sat:'Google satellite view with the line of play. Drag to look around.'};
   let gmap=null,gstate='idle';
   const show=v=>{const sat=v==='sat'&&gmap;frame.classList.toggle('sat',!!sat);if(gmap)gmap.style.display=sat?'':'none';vsat.setAttribute('aria-pressed',sat?'true':'false');vmap.setAttribute('aria-pressed',sat?'false':'true');pgf.textContent=NOTE[sat?'sat':'map'];};
@@ -83,7 +83,7 @@ if(frame){
       if(gstate==='failed')return;
       const {Map3DElement,Polyline3DElement}=await google.maps.importLibrary('maps3d');
       if(gstate==='failed')return;
-      gmap=new Map3DElement({center:{lat:39.24855,lng:-94.47862,altitude:270},heading:161,tilt:52,range:640,mode:'SATELLITE',defaultUIHidden:true});
+      gmap=new Map3DElement({center:{lat:33.49555,lng:-82.02425,altitude:58},heading:338,tilt:52,range:600,mode:'SATELLITE',defaultUIHidden:true});
       gmap.addEventListener('gmp-error',fail);
       frame.append(gmap);gstate='ready';show('sat');
       try{

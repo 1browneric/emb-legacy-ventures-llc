@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EMB Golf | Golf Hub: caddie, yardage book and session reviews</title>
-<meta name="description" content="EMB Golf builds Golf Hub: a caddie from your own numbers, yardage book pages drawn from public survey data and session reviews. In private beta. Kansas City, Missouri.">
+<meta name="description" content="EMB Golf builds Golf Hub: a caddie from your own numbers, yardage book pages built on a 3D model of each hole and session reviews. In private beta. Kansas City, Missouri.">
 <meta name="theme-color" content="#0B2233">
 <link rel="canonical" href="https://1browneric.github.io/emb-legacy-ventures-llc/golf.html">
 <meta property="og:title" content="EMB Golf">
@@ -14,7 +14,7 @@
 <link rel="preload" href="assets/gelasio.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="style.css?v=53">
+<link rel="stylesheet" href="style.css?v=54">
 <noscript><style>.book{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -32,7 +32,7 @@
   <div class="wrap">
     <p class="eyebrow">EMB Golf</p>
     <h1>A caddie built from your own numbers.</h1>
-    <p>Golf Hub turns your launch monitor numbers and public survey data into a caddie on the course, a yardage book page for each hole on your course and a session review after practice.</p>
+    <p>Golf Hub turns your launch monitor numbers and a 3D model of your course into a caddie on the course, a yardage book page for each hole on your course and a session review after practice.</p>
     <div class="acts"><a class="btn white" href="#book">See it work</a><a class="btn line" href="mailto:emblegacyventuresllc@gmail.com?subject=Investor%20inquiry">Investor inquiries</a></div>
   </div>
 </section>
@@ -43,9 +43,9 @@
     <div class="lede">
       <p class="eyebrow">How it is built</p>
       <h2>We start with the ground itself.</h2>
-      <p>Public laser surveys record the height of the ground every few feet. We use them to show where each club lands, how high that spot sits and how far the hole climbs or falls.</p>
+      <p>We map the height of the ground every few feet, then show where each club lands, how high that spot sits and how far the hole climbs or falls.</p>
       <a class="btn white" href="mailto:emblegacyventuresllc@gmail.com?subject=Yardage%20book%20request&amp;body=The%20course%20I%20play%20most%3A%20">Request your course</a>
-      <p class="status">No sensors on your clubs. It runs on your launch monitor numbers and public elevation data. Printed yardage books are in development. The yardage book page below is a working sample.</p>
+      <p class="status">No sensors on your clubs. It runs on your launch monitor numbers and our course models. Printed yardage books are in development. The yardage book page below is a working sample.</p>
     </div>
   </div>
 </section>
@@ -56,19 +56,19 @@
     <h2>Your bag, on the hole.</h2>
     <div class="book">
       <div class="pg l">
-        <div class="pgh"><b>Hole 7</b><span class="sw" role="group" aria-label="Map view"><button type="button" id="vsat" aria-pressed="false">Satellite</button><button type="button" id="vmap" aria-pressed="true">Contours</button></span></div>
-        <div class="frame" id="frame"><picture><source media="(max-width:700px)" srcset="assets/hole7-map-phone.webp"><img src="assets/hole7-map.webp" alt="Hole 7 drawn from above: tee at the bottom, green at the top, arcs at 100, 150, 200 and 250 yards to the green, and a ring where a 319-yard drive finishes" loading="lazy" width="720" height="1290"></picture></div>
+        <div class="pgh"><b>Hole 13</b><span class="sw" role="group" aria-label="Map view"><button type="button" id="vsat" aria-pressed="false">Satellite</button><button type="button" id="vmap" aria-pressed="true">Contours</button></span></div>
+        <div class="frame" id="frame"><picture><source media="(max-width:700px)" srcset="assets/hole13-map-phone.webp"><img src="assets/hole13-map.webp" alt="Hole 13 drawn from above: tee at the bottom, a creek along the left of the fairway and across the front of the green, arcs at 100, 150 and 200 yards to the green, and a ring where a 319-yard drive finishes" loading="lazy" width="890" height="1290"></picture></div>
         <p class="pgf" id="pgf">Arcs: yards to the green. Contours: every 5 feet.</p>
       </div>
       <div class="pg r">
-        <div class="hd"><b>7</b><div><span>Par 5</span><small>Handicap 1</small></div></div>
-        <dl class="tees"><div><dt>Black</dt><dd>583</dd></div><div><dt>Blue</dt><dd>543</dd></div><div><dt>White</dt><dd>509</dd></div></dl>
+        <div class="hd"><b>13</b><div><span>Par 5</span><small>545 yards</small></div></div>
+        
         <h3>The plan</h3>
-        <ol><li><b>Driver, fairway.</b> 301 carry, about 319 with roll.</li><li><b>Go for it:</b> about 224 to the flag. Favor the left, away from the bunker.</li><li><b>Laying up?</b> Leave 112, a full 56-degree wedge.</li></ol>
+        <ol><li><b>Driver, right half.</b> 301 carry, about 319 with roll.</li><li><b>Go for it:</b> about 227 to the flag, all of it over the creek. Ball above your feet.</li><li><b>Laying up?</b> A full 52 leaves 99, a full 58.</li></ol>
         <h3>Off the tee</h3>
-        <table><thead><tr><th>Club</th><th>Carry</th><th>Leaves</th><th>Lands</th></tr></thead><tbody><tr><td>Driver</td><td>301</td><td>242</td><td>2 ft down</td></tr><tr><td>3 wood</td><td>272</td><td>271</td><td>1 ft up</td></tr><tr><td>Driving iron</td><td>248</td><td>295</td><td>3 ft up</td></tr></tbody></table>
+        <table><thead><tr><th>Club</th><th>Carry</th><th>Leaves</th><th>Lands</th></tr></thead><tbody><tr><td>Driver</td><td>301</td><td>235</td><td>14 ft down</td></tr><tr><td>3 wood</td><td>272</td><td>251</td><td>23 ft down</td></tr></tbody></table>
         <h3>At the green</h3>
-        <p>One bunker, right. About four feet of fall from back left to front right. Favor the left to stay clear of the bunker, and leave it short of the flag for an uphill putt.</p>
+        <p>Creek short and right, four bunkers behind. The green falls from the back toward the creek, so long leaves the fast putt.</p>
         <h3>Your notes</h3>
         <div class="lines" aria-hidden="true"></div>
       </div>
@@ -77,7 +77,7 @@
 </section>
 
 <section class="hub wrap" id="hub">
-  <div class="phone"><img src="assets/caddie.webp" alt="Golf Hub caddie recommending an 8 iron for 156 yards into a 12 mph wind" loading="lazy" width="640" height="1313"></div>
+  <div class="phones"><div class="phone p2"><img src="assets/app-round.webp" alt="Golf Hub round overview: a scorecard with fairways, greens and putts for each hole" loading="lazy" width="640" height="1313"></div><div class="phone p1"><img src="assets/app-caddie.webp" alt="Golf Hub caddie picking an 8 iron for 155 yards into an 8 mph wind" loading="lazy" width="640" height="1313"></div><div class="phone p3"><img src="assets/app-sg.webp" alt="Golf Hub strokes gained by part of the game" loading="lazy" width="640" height="1313"></div></div>
   <div>
     <p class="eyebrow">The app</p>
     <h2>Golf Hub tracks the round and picks the club.</h2>
@@ -86,7 +86,7 @@
       <div><dt>Plan</dt><dd>Enter the distance and the wind. The caddie picks the club from your own carry numbers.</dd></div>
       <div><dt>Improve</dt><dd>Strokes gained shows which part of your game is costing you.</dd></div>
     </dl>
-    <dl class="stand"><div><dt>Working today</dt><dd>For our first player: round tracking, the wind caddie, strokes gained, yardage book pages and session reviews.</dd></div><div><dt>In preview</dt><dd>Lidar hole models.</dd></div><div><dt>In private beta</dt><dd>During the beta we set up your bag with you.</dd></div><div><dt>In development</dt><dd>Printed yardage books and a public release.</dd></div></dl>
+    <dl class="stand"><div><dt>Working today</dt><dd>For our first player: round tracking, the wind caddie, strokes gained, yardage book pages and session reviews.</dd></div><div><dt>In preview</dt><dd>Lidar hole models.</dd></div><div><dt>In private beta</dt><dd>During the beta we set up your bag with you.</dd></div><div><dt>In development</dt><dd>Printed yardage books and a wider release.</dd></div></dl>
     <a class="btn" href="mailto:emblegacyventuresllc@gmail.com?subject=Golf%20Hub%20beta%20test">Beta Test Today</a>
   </div>
 </section>
@@ -100,7 +100,7 @@
       <p>Each review is drafted by AI from your launch monitor numbers and checked by a person before it is sent.</p>
     <a class="btn" href="mailto:emblegacyventuresllc@gmail.com?subject=Session%20review">Ask about a session review</a>
   </div>
-  <img src="assets/report.webp?v=53" alt="Three pages of a sample session review: a summary with the one fix, a drill and a verdict for each club; a wedge ladder; and an 8 iron page with strike marks on the club face" loading="lazy" width="1500" height="1250">
+  <img src="assets/report.webp?v=54" alt="Three pages of a sample session review: a summary with course notes by hole, a wedge ladder, and an 8 iron page with strike marks on the club face" loading="lazy" width="1500" height="1160">
 </section>
 
 <section class="contact" id="contact">
@@ -116,6 +116,6 @@
   <p>&copy; 2026 EMB Legacy Ventures LLC. Kansas City, Missouri. The satellite view is provided by Google Maps.</p>
 </div></footer>
 <script src="assets/anime.min.js" defer></script>
-<script src="site.js?v=53" defer></script>
+<script src="site.js?v=54" defer></script>
 </body>
 </html>
