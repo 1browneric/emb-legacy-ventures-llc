@@ -254,3 +254,16 @@ html{overflow-x:clip}
 .report,.report img{border-radius:0}
 .at{display:block;font-weight:600;font-size:13px;letter-spacing:.02em;color:#276B43;margin-bottom:6px}
 @media (max-width:900px){.duo{padding:72px 0 24px}.d1{grid-template-columns:1fr;gap:36px}.d1 .phones{max-width:440px;margin:0 auto}.d2{grid-template-columns:1fr;margin-top:56px;gap:0}.d2 img{order:0;width:150%;max-width:none;margin:0 0 8px -25%}.d2{overflow:hidden;margin-inline:-22px;padding-inline:22px}.hub .phones{max-width:440px;margin:0 auto}}
+
+/* Inquiry form and policy pages */
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;max-width:520px;padding:28px;border-radius:22px;background:rgba(7,26,40,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ask label{display:grid;gap:6px;font-weight:600;font-size:13px;color:#DCE6EE}.ask .full{grid-column:1/-1}
+.ask input,.ask select,.ask textarea{font:400 16px/1.4 var(--sans);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.34);border-radius:10px;padding:12px 14px;width:100%;min-width:0}
+.ask select option{color:#0F2F45}.ask textarea{resize:vertical}.ask input:focus,.ask select:focus,.ask textarea:focus{outline:2px solid #9CD2FF;outline-offset:1px}
+.ask .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.ask .btn{justify-self:start;padding:0 28px!important;font-size:15px!important;cursor:pointer;border:0}
+.ask .ok{grid-column:1/-1;margin:0;font-size:15px;min-height:1.4em;color:#fff}
+@media (min-width:901px){.contact .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px 64px;align-items:center}.contact h2{font-size:clamp(36px,4.4vw,66px);margin:0}.contact .standing{margin:0;grid-column:1}.contact .ask{grid-column:2;grid-row:1/span 2;justify-self:end;width:100%}}
+@media (max-width:900px){.contact h2{font-size:clamp(34px,9vw,52px);margin-bottom:24px}.ask{padding:20px;gap:12px}.contact .standing{margin:0 0 24px}}
+@media (max-width:420px){.ask{grid-template-columns:1fr}}
+footer p a{color:inherit;margin-left:10px;text-decoration:underline;text-underline-offset:3px}
+.legal{max-width:720px;margin:0 auto;padding:150px 22px 100px}.legal h1{font:400 clamp(34px,5vw,52px)/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 28px}.legal h2{font:400 24px/1.2 var(--serif);margin:36px 0 10px}.legal p,.legal li{font-size:17px;line-height:1.65}.legal .eff{color:#4A6577;font-size:15px;margin-top:40px}

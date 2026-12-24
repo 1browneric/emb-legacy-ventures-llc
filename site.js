@@ -1,5 +1,5 @@
 const nav=document.getElementById('nav');
-const onScroll=()=>nav.classList.toggle('on',scrollY>60);
+const onScroll=()=>nav.classList.toggle('on',scrollY>60||document.body.classList.contains('lg'));
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 const menu=document.getElementById('menu');
@@ -118,5 +118,12 @@ if(route&&!calm&&matchMedia('(min-width:1101px)').matches){
 // Count-up (web kit: anime.js): the hole's yardage counts up once when the terrain comes into view.
 if(window.anime&&!calm){document.querySelectorAll('.facts dd').forEach(el=>{const n=+el.textContent;if(!(n>99))return;const o={v:0};new IntersectionObserver((e,ob)=>{if(e.some(x=>x.isIntersecting)){ob.disconnect();anime.animate(o,{v:n,duration:1400,ease:'outExpo',onUpdate:()=>{el.textContent=Math.round(o.v);},onComplete:()=>{el.textContent=n;}});}},{threshold:.6}).observe(el);});}
 
-// The address is put together on click so it is not sitting in the page for harvesters.
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-m]');if(!a)return;e.preventDefault();const u=['emblegacy','venturesllc'].join(''),d=['gmail','com'].join('.'),q=a.dataset.m;location.href='mai'+'lto:'+u+'@'+d+(q?'?subject='+q:'');});
+// Inquiry form: buttons across the page pick the topic, and the form posts to our response sheet.
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-t]'),f=document.getElementById('ask');if(!a||!f)return;f.t.value=a.dataset.t;setTimeout(()=>f.n.focus({preventScroll:true}),600);});
+{const f=document.getElementById('ask');if(f){const ok=f.querySelector('.ok');f.addEventListener('submit',async e=>{e.preventDefault();if(f.w.value)return;
+  const n=f.n.value.trim(),em=f.e.value.trim(),m=f.m.value.trim();
+  if(!n||!m||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ok.textContent='Add your name, a working email and a short message.';return;}
+  const b=new URLSearchParams({'entry.2034738348':n,'entry.322222026':em,'entry.2009003544':f.t.value,'entry.618394898':m}),btn=f.querySelector('button');btn.disabled=true;ok.textContent='Sending.';
+  try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSeEwhAOwsZ45aPIjoEzpEpJca7LZG2989fWSdQ-b0H7S3xR8Q/formResponse',{method:'POST',mode:'no-cors',body:b});f.reset();ok.textContent='Sent. We will reply by email.';}
+  catch(x){ok.textContent='That did not send. Try again in a moment.';}
+  btn.disabled=false;});}}

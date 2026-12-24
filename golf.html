@@ -14,7 +14,7 @@
 <link rel="preload" href="assets/gelasio.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="style.css?v=57">
 <noscript><style>.book{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -33,7 +33,7 @@
     <p class="eyebrow">EMB Golf</p>
     <h1>A caddie built from your own numbers.</h1>
     <p>Golf Hub turns your launch monitor numbers and a 3D model of your course into a caddie on the course, a yardage book page for each hole on your course and a session review after practice.</p>
-    <div class="acts"><a class="btn white" href="#book">See it work</a><a class="btn line" href="#contact" data-m="Investor%20inquiry">Investor inquiries</a></div>
+    <div class="acts"><a class="btn white" href="#book">See it work</a><a class="btn line" href="#contact" data-t="Investing">Investor inquiries</a></div>
   </div>
 </section>
 
@@ -44,7 +44,7 @@
       <p class="eyebrow">How it is built</p>
       <h2>We start with the ground itself.</h2>
       <p>We map the height of the ground every few feet, then show where each club lands, how high that spot sits and how far the hole climbs or falls.</p>
-      <a class="btn white" href="#contact" data-m="Yardage%20book%20request&amp;body=The%20course%20I%20play%20most%3A%20">Request your course</a>
+      <a class="btn white" href="#contact" data-t="Yardage book for my course">Request your course</a>
       <p class="status">No sensors on your clubs. It runs on your launch monitor numbers and our course models. Printed yardage books are in development. The yardage book page below is a working sample.</p>
     </div>
   </div>
@@ -87,7 +87,7 @@
       <div><dt>Improve</dt><dd>Strokes gained shows which part of your game is costing you.</dd></div>
     </dl>
     <dl class="stand"><div><dt>Working today</dt><dd>For our first player: round tracking, the wind caddie, strokes gained, yardage book pages and session reviews.</dd></div><div><dt>In preview</dt><dd>Lidar hole models.</dd></div><div><dt>In private beta</dt><dd>During the beta we set up your bag with you.</dd></div><div><dt>In development</dt><dd>Printed yardage books and a wider release.</dd></div></dl>
-    <a class="btn" href="#contact" data-m="Golf%20Hub%20beta%20test">Beta Test Today</a>
+    <a class="btn" href="#contact" data-t="Golf Hub beta">Beta Test Today</a>
   </div>
 </section>
 
@@ -98,14 +98,21 @@
     <p>Bring your launch monitor numbers. You get back a written review: what changed, why, and the one thing to work on next.</p>
     <p>The same review helps you choose equipment and set a practice plan.</p>
       <p>Each review is drafted by AI from your launch monitor numbers and checked by a person before it is sent.</p>
-    <a class="btn" href="#contact" data-m="Session%20review">Ask about a session review</a>
+    <a class="btn" href="#contact" data-t="Session review">Ask about a session review</a>
   </div>
-  <img src="assets/report.webp?v=54" alt="Three pages of a sample session review: a summary with course notes by hole, a wedge ladder, and an 8 iron page with strike marks on the club face" loading="lazy" width="1500" height="1160">
+  <img src="assets/report.webp?v=57" alt="Three pages of a sample session review: a summary with course notes by hole, a wedge ladder, and an 8 iron page with strike marks on the club face" loading="lazy" width="1500" height="1160">
 </section>
 
 <section class="contact" id="contact">
   <img src="assets/kc.webp" alt="Union Station lit at night below the Kansas City skyline" loading="lazy" width="2000" height="906">
-  <div class="wrap"><h2>Tell us where you play.</h2><div class="standing">Investors: Golf Hub is an early product in private beta. It works today for its first player, and the beta is about proving it works for others. For a walkthrough of the product and where it is headed, write to us.</div><div class="acts"><a class="btn white" href="#contact" data-m="">Start a conversation</a><a class="btn line" href="#contact" data-m="Investor%20inquiry">Investor inquiries</a></div></div>
+  <div class="wrap"><h2>Tell us where you play.</h2><div class="standing">Investors: Golf Hub is an early product in private beta. It works today for its first player, and the beta is about proving it works for others. For a walkthrough of the product and where it is headed, choose Investing.</div><form class="ask" id="ask" novalidate>
+      <label>Name<input name="n" autocomplete="name" required></label>
+      <label>Email<input name="e" type="email" autocomplete="email" inputmode="email" required></label>
+      <label class="full">About<select name="t"><option>Advisory</option><option selected>Golf Hub beta</option><option>Session review</option><option>Yardage book for my course</option><option>Investing</option><option>Something else</option></select></label>
+      <label class="full">Message<textarea name="m" rows="4" required></textarea></label>
+      <input name="w" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn white" type="submit">Send</button><p class="ok" role="status" aria-live="polite"></p>
+    </form></div>
 </section>
 
 </main>
@@ -113,9 +120,9 @@
 <footer><div class="wrap">
   <a class="mark" href="index.html"><b>EMB</b><span>Legacy Ventures</span></a>
   <nav aria-label="Footer"><a href="index.html#services">Services</a><a href="#top">Golf</a><a href="golf.html#hub">Golf Hub</a><a href="#contact">Contact</a></nav>
-  <p>&copy; 2026 EMB Legacy Ventures LLC. Kansas City, Missouri. The satellite view is provided by Google Maps.</p>
+  <p>&copy; 2026 EMB Legacy Ventures LLC. Kansas City, Missouri. The satellite view is provided by Google Maps. <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p>
 </div></footer>
 <script src="assets/anime.min.js" defer></script>
-<script src="site.js?v=56" defer></script>
+<script src="site.js?v=57" defer></script>
 </body>
 </html>
