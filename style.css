@@ -270,9 +270,9 @@ footer p a{color:inherit;margin-left:10px;text-decoration:underline;text-underli
 
 /* Service markers: tee, club, flag */
 .mk.tee,.mk.ring,.mk.pin{width:50px;height:50px;border-radius:50%;border:2px solid var(--ink);background:#fff center/32px no-repeat}
-.mk.tee{background-image:url(assets/i-tee.svg?v=68)}.mk.ring{background-image:url(assets/i-club.svg?v=68)}.mk.pin{background-image:url(assets/i-flag.svg?v=68)}
+.mk.tee{background-image:url(assets/i-tee.svg?v=69)}.mk.ring{background-image:url(assets/i-club.svg?v=69)}.mk.pin{background-image:url(assets/i-flag.svg?v=69)}
 .at{display:none}
-@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-57.5px;top:-6px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff url(assets/i-club.svg?v=68) center/28px no-repeat}.route .stop.s1:before{background-image:url(assets/i-tee.svg?v=68)}.route .stop.s3:before{background-image:url(assets/i-flag.svg?v=68)}.route{padding-left:44px}}
+@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-57.5px;top:-6px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff url(assets/i-club.svg?v=69) center/28px no-repeat}.route .stop.s1:before{background-image:url(assets/i-tee.svg?v=69)}.route .stop.s3:before{background-image:url(assets/i-flag.svg?v=69)}.route{padding-left:44px}}
 
 .mk.tee,.mk.ring,.mk.pin{box-sizing:border-box;width:52px;height:52px;border:0;background-color:var(--ink);background-size:30px}
 @media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{box-sizing:border-box;left:-67.5px;top:-5px;width:44px;height:44px;border:0;background-color:var(--ink);background-size:26px}}
@@ -289,13 +289,13 @@ footer .flinks{display:flex;justify-content:center;gap:44px;margin:0}footer .fli
 .at{display:block}
 /* Markers sit on the Golf Hub golf ball */
 .mk.tee,.mk.ring,.mk.pin{width:62px;height:62px;background-color:#fff;background-size:34px,cover;background-position:center,center;background-repeat:no-repeat;box-shadow:0 8px 18px -4px rgba(11,34,51,.38),0 2px 4px rgba(11,34,51,.18)}
-.mk.tee{background-image:url(assets/i-tee.svg?v=68),url(assets/golf-ball.svg)}.mk.ring{background-image:url(assets/i-club.svg?v=68),url(assets/golf-ball.svg)}.mk.pin{background-image:url(assets/i-flag.svg?v=68),url(assets/golf-ball.svg)}
-@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-71.5px;top:-8px;width:52px;height:52px;background-color:#fff;background-image:url(assets/i-club.svg?v=68),url(assets/golf-ball.svg);background-size:29px,cover;background-position:center,center;background-repeat:no-repeat;box-shadow:0 7px 14px -4px rgba(11,34,51,.38),0 2px 4px rgba(11,34,51,.18)}.route .stop.s1:before{background-image:url(assets/i-tee.svg?v=68),url(assets/golf-ball.svg)}.route .stop.s3:before{background-image:url(assets/i-flag.svg?v=68),url(assets/golf-ball.svg)}.route{padding-left:48px}.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-75.5px}}
+.mk.tee{background-image:url(assets/i-tee.svg?v=69),url(assets/golf-ball.svg)}.mk.ring{background-image:url(assets/i-club.svg?v=69),url(assets/golf-ball.svg)}.mk.pin{background-image:url(assets/i-flag.svg?v=69),url(assets/golf-ball.svg)}
+@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-71.5px;top:-8px;width:52px;height:52px;background-color:#fff;background-image:url(assets/i-club.svg?v=69),url(assets/golf-ball.svg);background-size:29px,cover;background-position:center,center;background-repeat:no-repeat;box-shadow:0 7px 14px -4px rgba(11,34,51,.38),0 2px 4px rgba(11,34,51,.18)}.route .stop.s1:before{background-image:url(assets/i-tee.svg?v=69),url(assets/golf-ball.svg)}.route .stop.s3:before{background-image:url(assets/i-flag.svg?v=69),url(assets/golf-ball.svg)}.route{padding-left:48px}.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-75.5px}}
 @media (max-width:1100px){.route{margin-left:10px}}
 /* Markers: illustrated badges */
 .mk.tee,.mk.ring,.mk.pin{width:76px;height:76px;background:none center/contain no-repeat;box-shadow:none;border-radius:0}
-.mk.tee{background-image:url(assets/m-tee.svg?v=68)}.mk.ring{background-image:url(assets/m-club.svg?v=68)}.mk.pin{background-image:url(assets/m-flag.svg?v=68)}
-@media (max-width:1100px){.route{padding-left:56px;margin-left:14px}.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-89.5px;top:-12px;width:64px;height:64px;background:url(assets/m-club.svg?v=68) center/contain no-repeat;box-shadow:none;border-radius:0}.route .stop.s1:before{background-image:url(assets/m-tee.svg?v=68)}.route .stop.s3:before{background-image:url(assets/m-flag.svg?v=68)}}
+.mk.tee{background-image:url(assets/m-tee.svg?v=69)}.mk.ring{background-image:url(assets/m-club.svg?v=69)}.mk.pin{background-image:url(assets/m-flag.svg?v=69)}
+@media (max-width:1100px){.route{padding-left:56px;margin-left:14px}.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-89.5px;top:-12px;width:64px;height:64px;background:url(assets/m-club.svg?v=69) center/contain no-repeat;box-shadow:none;border-radius:0}.route .stop.s1:before{background-image:url(assets/m-tee.svg?v=69)}.route .stop.s3:before{background-image:url(assets/m-flag.svg?v=69)}}
 
 /* Golf page pass */
 .hlogo{display:block;width:118px;height:auto;margin:0 0 22px}
@@ -326,3 +326,12 @@ footer .flinks{display:flex;justify-content:center;gap:44px;margin:0}footer .fli
 .hero.adv:before{background:linear-gradient(0deg,rgba(11,34,51,.9) 0,rgba(11,34,51,.62) 36%,rgba(11,34,51,.08) 72%)}
 .hero.adv h1{font-size:clamp(36px,4.6vw,66px)}.hero.adv .wrap{bottom:56px}
 @media (max-width:900px){.hero.g img.hlogo{width:92px;margin-bottom:16px}}
+
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.cta .more{margin:0}
+
+/* Audit round 1 */
+.zoom{display:block}.d2 .zoom{order:2}.d2 .zoom img{order:0}a.phone{display:block}
+footer .flinks a{padding:11px 0;display:inline-block}
+.hero.adv:before{background:linear-gradient(0deg,rgba(11,34,51,.94) 0,rgba(11,34,51,.78) 34%,rgba(11,34,51,.12) 70%)}
+.hero.adv h1{font-size:clamp(34px,4.1vw,58px)}.hero.adv .wrap{bottom:44px}
+@media (max-width:900px){.d2 .zoom{order:0}}
