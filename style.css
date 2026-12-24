@@ -270,9 +270,9 @@ footer p a{color:inherit;margin-left:10px;text-decoration:underline;text-underli
 
 /* Service markers: tee, club, flag */
 .mk.tee,.mk.ring,.mk.pin{width:50px;height:50px;border-radius:50%;border:2px solid var(--ink);background:#fff center/32px no-repeat}
-.mk.tee{background-image:url(assets/i-tee.svg?v=61)}.mk.ring{background-image:url(assets/i-club.svg?v=61)}.mk.pin{background-image:url(assets/i-flag.svg?v=61)}
+.mk.tee{background-image:url(assets/i-tee.svg?v=68)}.mk.ring{background-image:url(assets/i-club.svg?v=68)}.mk.pin{background-image:url(assets/i-flag.svg?v=68)}
 .at{display:none}
-@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-57.5px;top:-6px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff url(assets/i-club.svg?v=61) center/28px no-repeat}.route .stop.s1:before{background-image:url(assets/i-tee.svg?v=61)}.route .stop.s3:before{background-image:url(assets/i-flag.svg?v=61)}.route{padding-left:44px}}
+@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-57.5px;top:-6px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff url(assets/i-club.svg?v=68) center/28px no-repeat}.route .stop.s1:before{background-image:url(assets/i-tee.svg?v=68)}.route .stop.s3:before{background-image:url(assets/i-flag.svg?v=68)}.route{padding-left:44px}}
 
 .mk.tee,.mk.ring,.mk.pin{box-sizing:border-box;width:52px;height:52px;border:0;background-color:var(--ink);background-size:30px}
 @media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{box-sizing:border-box;left:-67.5px;top:-5px;width:44px;height:44px;border:0;background-color:var(--ink);background-size:26px}}
@@ -289,10 +289,40 @@ footer .flinks{display:flex;justify-content:center;gap:44px;margin:0}footer .fli
 .at{display:block}
 /* Markers sit on the Golf Hub golf ball */
 .mk.tee,.mk.ring,.mk.pin{width:62px;height:62px;background-color:#fff;background-size:34px,cover;background-position:center,center;background-repeat:no-repeat;box-shadow:0 8px 18px -4px rgba(11,34,51,.38),0 2px 4px rgba(11,34,51,.18)}
-.mk.tee{background-image:url(assets/i-tee.svg?v=65),url(assets/golf-ball.svg)}.mk.ring{background-image:url(assets/i-club.svg?v=65),url(assets/golf-ball.svg)}.mk.pin{background-image:url(assets/i-flag.svg?v=65),url(assets/golf-ball.svg)}
-@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-71.5px;top:-8px;width:52px;height:52px;background-color:#fff;background-image:url(assets/i-club.svg?v=65),url(assets/golf-ball.svg);background-size:29px,cover;background-position:center,center;background-repeat:no-repeat;box-shadow:0 7px 14px -4px rgba(11,34,51,.38),0 2px 4px rgba(11,34,51,.18)}.route .stop.s1:before{background-image:url(assets/i-tee.svg?v=65),url(assets/golf-ball.svg)}.route .stop.s3:before{background-image:url(assets/i-flag.svg?v=65),url(assets/golf-ball.svg)}.route{padding-left:48px}.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-75.5px}}
+.mk.tee{background-image:url(assets/i-tee.svg?v=68),url(assets/golf-ball.svg)}.mk.ring{background-image:url(assets/i-club.svg?v=68),url(assets/golf-ball.svg)}.mk.pin{background-image:url(assets/i-flag.svg?v=68),url(assets/golf-ball.svg)}
+@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-71.5px;top:-8px;width:52px;height:52px;background-color:#fff;background-image:url(assets/i-club.svg?v=68),url(assets/golf-ball.svg);background-size:29px,cover;background-position:center,center;background-repeat:no-repeat;box-shadow:0 7px 14px -4px rgba(11,34,51,.38),0 2px 4px rgba(11,34,51,.18)}.route .stop.s1:before{background-image:url(assets/i-tee.svg?v=68),url(assets/golf-ball.svg)}.route .stop.s3:before{background-image:url(assets/i-flag.svg?v=68),url(assets/golf-ball.svg)}.route{padding-left:48px}.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-75.5px}}
 @media (max-width:1100px){.route{margin-left:10px}}
 /* Markers: illustrated badges */
 .mk.tee,.mk.ring,.mk.pin{width:76px;height:76px;background:none center/contain no-repeat;box-shadow:none;border-radius:0}
-.mk.tee{background-image:url(assets/m-tee.svg?v=67)}.mk.ring{background-image:url(assets/m-club.svg?v=67)}.mk.pin{background-image:url(assets/m-flag.svg?v=67)}
-@media (max-width:1100px){.route{padding-left:56px;margin-left:14px}.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-89.5px;top:-12px;width:64px;height:64px;background:url(assets/m-club.svg?v=67) center/contain no-repeat;box-shadow:none;border-radius:0}.route .stop.s1:before{background-image:url(assets/m-tee.svg?v=67)}.route .stop.s3:before{background-image:url(assets/m-flag.svg?v=67)}}
+.mk.tee{background-image:url(assets/m-tee.svg?v=68)}.mk.ring{background-image:url(assets/m-club.svg?v=68)}.mk.pin{background-image:url(assets/m-flag.svg?v=68)}
+@media (max-width:1100px){.route{padding-left:56px;margin-left:14px}.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-89.5px;top:-12px;width:64px;height:64px;background:url(assets/m-club.svg?v=68) center/contain no-repeat;box-shadow:none;border-radius:0}.route .stop.s1:before{background-image:url(assets/m-tee.svg?v=68)}.route .stop.s3:before{background-image:url(assets/m-flag.svg?v=68)}}
+
+/* Golf page pass */
+.hlogo{display:block;width:118px;height:auto;margin:0 0 22px}
+.hero.g h1{max-width:15ch}.hero.g p{font-size:21px;max-width:34ch}
+.hub h2{max-width:16ch}
+.beta{padding:120px 0 110px}.beta h2{margin:0 0 44px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:22px;font-size:18px;line-height:1.55}
+.steps li:before{content:counter(s);display:block;font:400 54px/1 var(--serif);color:var(--navy);margin-bottom:14px}
+.steps b{display:block;font:400 25px/1.2 var(--serif);margin-bottom:8px}
+.soon{margin:44px 0 0;color:#4A6577;font-size:16px}
+.report p{max-width:44ch}
+@media (max-width:900px){.beta{padding:72px 0}.steps{grid-template-columns:1fr;gap:30px}.hlogo{width:96px}}
+
+/* Advisory page */
+.hero.adv h1{max-width:13ch}
+.areas{padding:120px 0 40px}.areas .lead{font:400 clamp(26px,3vw,40px)/1.2 var(--serif);letter-spacing:-.015em;max-width:24ch;margin:0 0 72px}
+.area{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;padding:44px 0;border-top:1px solid #CFDCE5;align-items:start}
+.ah{display:flex;align-items:center;gap:22px}.ah h2{font-size:clamp(28px,3vw,40px);margin:0}
+.badge{flex:none;width:72px;height:72px;background:center/contain no-repeat}
+.when{font:400 22px/1.35 var(--serif);margin:6px 0 18px}
+.ab ul{list-style:none;margin:0;padding:0}.ab li{padding:12px 0 12px 26px;border-top:1px solid #E3EAEF;position:relative}.ab li:before{content:"";position:absolute;left:2px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.own{padding:96px 0 110px}.own .wrap{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between}.own h2{margin:0;max-width:20ch}
+.closer .more,.more{margin-left:22px}.d2 .more{margin-left:0}
+@media (max-width:900px){.areas{padding:72px 0 20px}.areas .lead{margin-bottom:40px}.area{grid-template-columns:1fr;gap:18px;padding:32px 0}.badge{width:58px;height:58px}.ah{gap:16px}.own{padding:64px 0 80px}}
+.hero.g img.hlogo{position:static;inset:auto;display:block;width:118px;height:auto;object-fit:contain;margin:0 0 22px;z-index:1}
+.hub h2{max-width:22ch}
+.hero.adv:before{background:linear-gradient(0deg,rgba(11,34,51,.9) 0,rgba(11,34,51,.62) 36%,rgba(11,34,51,.08) 72%)}
+.hero.adv h1{font-size:clamp(36px,4.6vw,66px)}.hero.adv .wrap{bottom:56px}
+@media (max-width:900px){.hero.g img.hlogo{width:92px;margin-bottom:16px}}
