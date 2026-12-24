@@ -270,6 +270,9 @@ footer p a{color:inherit;margin-left:10px;text-decoration:underline;text-underli
 
 /* Service markers: tee, club, flag */
 .mk.tee,.mk.ring,.mk.pin{width:50px;height:50px;border-radius:50%;border:2px solid var(--ink);background:#fff center/32px no-repeat}
-.mk.tee{background-image:url(assets/i-tee.svg)}.mk.ring{background-image:url(assets/i-club.svg)}.mk.pin{background-image:url(assets/i-flag.svg)}
+.mk.tee{background-image:url(assets/i-tee.svg?v=59)}.mk.ring{background-image:url(assets/i-club.svg?v=59)}.mk.pin{background-image:url(assets/i-flag.svg?v=59)}
 .at{display:none}
-@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-57.5px;top:-6px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff url(assets/i-club.svg) center/28px no-repeat}.route .stop.s1:before{background-image:url(assets/i-tee.svg)}.route .stop.s3:before{background-image:url(assets/i-flag.svg)}.route{padding-left:44px}}
+@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-57.5px;top:-6px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff url(assets/i-club.svg?v=59) center/28px no-repeat}.route .stop.s1:before{background-image:url(assets/i-tee.svg?v=59)}.route .stop.s3:before{background-image:url(assets/i-flag.svg?v=59)}.route{padding-left:44px}}
+
+.mk.tee,.mk.ring,.mk.pin{box-sizing:border-box;width:52px;height:52px;border:0;background-color:var(--ink);background-size:30px}
+@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{box-sizing:border-box;left:-67.5px;top:-5px;width:44px;height:44px;border:0;background-color:var(--ink);background-size:26px}}

@@ -16,7 +16,7 @@ if(stage&&innerWidth>700&&!(navigator.connection&&navigator.connection.saveData)
 
 async function start(){
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/three.min.js';s.onload=ok;s.onerror=no;document.head.append(s);});
-  const d=await (await fetch('assets/hole.json')).json();
+  const d=await (await fetch('assets/hole.json?v=59')).json();
   const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   const g=bytes(d.g),h=bytes(d.h),wm=d.w?bytes(d.w):null,{nx,ny,cell:c}=d,EX=2.2;
   const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));stage.append(r.domElement);
