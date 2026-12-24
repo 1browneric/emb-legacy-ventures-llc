@@ -267,3 +267,9 @@ html{overflow-x:clip}
 @media (max-width:420px){.ask{grid-template-columns:1fr}}
 footer p a{color:inherit;margin-left:10px;text-decoration:underline;text-underline-offset:3px}
 .legal{max-width:720px;margin:0 auto;padding:150px 22px 100px}.legal h1{font:400 clamp(34px,5vw,52px)/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 28px}.legal h2{font:400 24px/1.2 var(--serif);margin:36px 0 10px}.legal p,.legal li{font-size:17px;line-height:1.65}.legal .eff{color:#4A6577;font-size:15px;margin-top:40px}
+
+/* Service markers: tee, club, flag */
+.mk.tee,.mk.ring,.mk.pin{width:50px;height:50px;border-radius:50%;border:2px solid var(--ink);background:#fff center/32px no-repeat}
+.mk.tee{background-image:url(assets/i-tee.svg)}.mk.ring{background-image:url(assets/i-club.svg)}.mk.pin{background-image:url(assets/i-flag.svg)}
+.at{display:none}
+@media (max-width:1100px){.route .stop:before,.route .stop.s1:before,.route .stop.s3:before{left:-57.5px;top:-6px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff url(assets/i-club.svg) center/28px no-repeat}.route .stop.s1:before{background-image:url(assets/i-tee.svg)}.route .stop.s3:before{background-image:url(assets/i-flag.svg)}.route{padding-left:44px}}
